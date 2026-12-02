@@ -9,6 +9,7 @@
 </head>
 
 <body>
+
     <div class="container">
 
         <header class="header">
@@ -36,15 +37,17 @@
 
                 <h2>Reservation Details</h2>
 
-                <p><strong>Date:</strong> 15 December 2026</p>
+                <p><strong>Email:</strong> <span id="bookingEmail"></span></p>
 
-                <p><strong>Time:</strong> 18:00</p>
+                <p><strong>Date:</strong> <span id="bookingDate"></span></p>
 
-                <p><strong>Number of guests:</strong> 4</p>
+                <p><strong>Time:</strong> <span id="bookingTime"></span></p>
 
-                <p><strong>Table number:</strong> 5</p>
+                <p><strong>Table:</strong> <span id="bookingTable"></span></p>
 
-                <a href="index.html" class="home-button">Back to Home</a>
+                <a href="cancelreservation.html" class="home-button">
+                    View My Reservation
+                </a>
 
             </div>
 
@@ -56,5 +59,48 @@
 
     </div>
 
+    <script>
+
+        const bookingData = localStorage.getItem("lastBooking");
+
+        const user = localStorage.getItem("loggedInUser");
+
+        if (!bookingData || !user) {
+
+            alert("Please make a reservation first.");
+
+            window.location.href = "reservation.html";
+
+        } else {
+
+            const booking = JSON.parse(bookingData);
+
+            if (booking.email !== user) {
+
+                alert("This reservation does not belong to your account.");
+
+                window.location.href = "reservation.html";
+
+            } else {
+
+                document.getElementById("bookingEmail").textContent =
+                    booking.email;
+
+                document.getElementById("bookingDate").textContent =
+                    booking.date;
+
+                document.getElementById("bookingTime").textContent =
+                    booking.time;
+
+                document.getElementById("bookingTable").textContent =
+                    booking.table;
+
+            }
+
+        }
+
+    </script>
+
 </body>
+
 </html>
