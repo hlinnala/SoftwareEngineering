@@ -17,13 +17,218 @@
                     <li><a href="index.html">Frontpage</a></li>
                     <li><a href="loginregistration.html">Login & registration</a></li>
                     <li><a href="reservation.html">Reservation</a></li>
+                     <li><a href="confirmation.html">Confirmation</a></li>
+                    <li><a href="cancelreservation.html">Cancel Reservation</a></li>
                     <li><a href="contact.html">Contact us</a></li>
                 </ul>
             </nav>
         </header>
-        <main class="main">
+        
+<main class="main">
 
-        </main>
+    <section class="form-card">
+
+        <h1>Check Table Availability</h1>
+
+        <p>Select your preferred date and time.</p>
+
+        <p id="userInfo"></p>
+
+        <form id="availabilityForm">
+
+            <label for="bookingDate">Select Date</label>
+            <input type="date" id="bookingDate" required>
+
+            <label for="bookingTime">Select Time</label>
+
+            <select id="bookingTime" required>
+                <option value="">Choose a time</option>
+                <option value="17:00">17:00</option>
+                <option value="18:00">18:00</option>
+                <option value="19:00">19:00</option>
+                <option value="20:00">20:00</option>
+                <option value="21:00">21:00</option>
+            </select>
+
+            <button type="submit">Check Availability</button>
+
+        </form>
+
+        <div id="availabilityResults" aria-live="polite"></div>
+
+        <div id="confirmation" aria-live="polite"></div>
+
+    </section>
+
+</main>
+
+<script>
+
+    const user = localStorage.getItem("loggedInUser");
+
+    if (!user) {
+        alert("Please login before booking a table.");
+        window.location.href = "loginregistration.html";
+    } else {
+
+        document.getElementById("userInfo").textContent =
+            "Logged in as: " + user;
+
+    }
+
+    const dateInput = document.getElementById("bookingDate");
+
+    const today = new Date();
+
+    const localToday = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0")
+    ].join("-");
+
+    dateInput.min = localToday;
+
+    const tables = ["Table 1", "Table 2", "Table 3", "Table 4"];
+
+    function getBookings() {
+        return JSON.parse(
+            localStorage.getItem("tableBookings") || "[]"
+        );
+    }
+
+    document.getElementById("availabilityForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const date = dateInput.value;
+
+            const time =
+                document.getElementById("bookingTime").value;
+
+            if (date < localToday) {
+                alert("Please select today or a future date.");
+                return;
+            }
+
+            const bookings = getBookings();
+
+            const bookedTables = bookings
+                .filter(b => b.date === date && b.time === time)
+                .map(b => b.table);
+
+            const availableTables = tables.filter(
+                table => !bookedTables.includes(table)
+            );
+
+            const results =
+                document.getElementById("availabilityResults");
+
+            document.getElementById("confirmation").textContent = "";
+
+            if (availableTables.length === 0) {
+
+                results.textContent =
+                    "Sorry! No tables are available for this time.";
+
+                results.className = "error";
+
+                return;
+            }
+
+            results.innerHTML = `
+                <h2>Available Tables</h2>
+                <p>Date: ${date} | Time: ${time}</p>
+                <div id="tableOptions"></div>
+            `;
+
+            const options =
+                document.getElementById("tableOptions");
+
+            availableTables.forEach(table => {
+
+                const card = document.createElement("div");
+
+                card.className = "table-option";
+
+                const label = document.createElement("label");
+
+                const radio = document.createElement("input");
+
+                radio.type = "radio";
+                radio.name = "selectedTable";
+                radio.value = table;
+
+                label.append(
+                    radio,
+                    document.createTextNode(" " + table)
+                );
+
+                card.appendChild(label);
+
+                options.appendChild(card);
+
+            });
+
+            const bookButton = document.createElement("button");
+
+            bookButton.textContent = "Confirm Booking";
+
+            bookButton.type = "button";
+
+            bookButton.addEventListener("click", function() {
+
+                const selected = document.querySelector(
+                    'input[name="selectedTable"]:checked'
+                );
+
+                if (!selected) {
+                    alert("Please select a table.");
+                    return;
+                }
+
+                const latestBookings = getBookings();
+
+                const alreadyBooked = latestBookings.some(b =>
+                    b.date === date &&
+                    b.time === time &&
+                    b.table === selected.value
+                );
+
+                if (alreadyBooked) {
+                    alert("This table is no longer available.");
+                    return;
+                }
+
+                const booking = {
+                    email: user,
+                    date: date,
+                    time: time,
+                    table: selected.value
+                };
+
+                latestBookings.push(booking);
+
+                localStorage.setItem(
+                    "tableBookings",
+                    JSON.stringify(latestBookings)
+                );
+
+                document.getElementById("confirmation").textContent =
+                    "Booking confirmed! " +
+                    booking.table + " on " +
+                    date + " at " + time + ".";
+
+                results.innerHTML = "";
+
+            });
+
+            options.appendChild(bookButton);
+
+        });
+
+</script>
+
         <footer class="footer">
 
         </footer>
