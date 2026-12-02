@@ -28,3 +28,80 @@ h2 {
 p {
     margin-bottom: 10px;
 }
+/* Confirmation page */
+
+.confirmation-box {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    text-align: center;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.confirmation-box h1 {
+    margin-bottom: 20px;
+}
+
+.confirmation-box h2 {
+    margin-top: 25px;
+}
+
+.confirmation-box p {
+    margin-bottom: 12px;
+}
+
+.home-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #536b45;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.home-button:hover {
+    background-color: #35482c;
+}
+/* Header design */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: #536b45;
+}
+
+.header > a {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+.nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav a:hover {
+    text-decoration: underline;
+}
+
+/* Main and footer */
+
+.main {
+    padding: 30px;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+}
