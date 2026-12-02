@@ -17,13 +17,93 @@
                     <li><a href="index.html">Frontpage</a></li>
                     <li><a href="loginregistration.html">Login & registration</a></li>
                     <li><a href="reservation.html">Reservation</a></li>
+                    <li><a href="confirmation.html">Confirmation</a></li>
+                    <li><a href="cancelreservation.html">Cancel Reservation</a></li>
                     <li><a href="contact.html">Contact us</a></li>
                 </ul>
             </nav>
         </header>
-        <main class="main">
+       
 
-        </main>
+<main class="main">
+
+    <section class="form-card">
+
+        <h1>Customer Login</h1>
+
+        <p>Login to manage your reservations.</p>
+
+        <form id="loginForm">
+
+            <label for="email">Email address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit">Login</button>
+
+            <p id="loginMessage" role="alert"></p>
+
+        </form>
+
+        <div class="demo">
+            <p>Demo email: customer@example.com</p>
+            <p>Demo password: Table123!</p>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+    const loginForm = document.getElementById("loginForm");
+
+    loginForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        const message = document.getElementById("loginMessage");
+
+        if (
+            email === "customer@example.com" &&
+            password === "Table123!"
+        ) {
+
+            localStorage.setItem("loggedInUser", email);
+
+            message.textContent = "Login successful!";
+            message.className = "success";
+
+            window.location.href = "index.html";
+
+        } else {
+
+            message.textContent =
+                "Incorrect email or password. Please try again.";
+
+            message.className = "error";
+
+        }
+
+    });
+
+</script>
+
         <footer class="footer">
 
         </footer>
