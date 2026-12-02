@@ -148,3 +148,151 @@ p {
     font-weight: bold;
     color: green;
 }
+/************************************
+Login and Reservation Page Styling
+*************************************/
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.header {
+    background-color: #526B45;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.header > a {
+    color: white;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav a:hover {
+    color: #ffc857;
+}
+
+.main {
+    padding: 50px 20px;
+    min-height: 70vh;
+}
+
+.form-card {
+    background-color: white;
+    max-width: 600px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+}
+
+.form-card h1 {
+    color: #526B45;
+}
+
+.form-card label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-card input,
+.form-card select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.form-card button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    background-color:#526B45;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.form-card button:hover {
+    background-color: #405638;
+}
+
+.success {
+    color: green;
+    font-weight: bold;
+}
+
+.error {
+    color: red;
+    font-weight: bold;
+}
+
+.demo {
+    margin-top: 25px;
+    padding: 12px;
+    background-color: #edf1e7;
+    border-radius: 6px;
+}
+
+.table-option {
+    padding: 15px;
+    margin: 12px 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.table-option label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.table-option input {
+    width: auto;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #526B45;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .header {
+        flex-direction: column;
+    }
+
+    .nav ul {
+        justify-content: center;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+}
