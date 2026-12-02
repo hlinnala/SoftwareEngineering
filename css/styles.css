@@ -105,3 +105,46 @@ p {
     text-align: center;
     padding: 20px;
 }
+/* Cancel reservation page */
+
+.cancel-box {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    text-align: center;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.cancel-box h1 {
+    margin-bottom: 20px;
+}
+
+.cancel-box h2 {
+    margin-top: 25px;
+}
+
+.cancel-box p {
+    margin-bottom: 12px;
+}
+
+.cancel-box button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #a94442;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.cancel-box button:hover {
+    background-color: #823331;
+}
+
+#message {
+    margin-top: 20px;
+    font-weight: bold;
+    color: green;
+}
