@@ -33,21 +33,17 @@
 
                 <p>Here you can view and cancel your reservation.</p>
 
-                <h2>Reservation Details</h2>
+                <div id="reservationDetails"></div>
 
-                <p><strong>Date:</strong> 15 December 2026</p>
+                <button id="cancelButton" type="button">
+                    Cancel Reservation
+                </button>
 
-                <p><strong>Time:</strong> 18:00</p>
+                <p id="message" aria-live="polite"></p>
 
-                <p><strong>Number of guests:</strong> 4</p>
-
-                <p><strong>Table number:</strong> 5</p>
-
-                <button onclick="cancelBooking()">Cancel Reservation</button>
-
-                <p id="message"></p>
-
-                <a href="index.html" class="home-button">Back to Home</a>
+                <a href="reservation.html" class="home-button">
+                    Back to Reservation
+                </a>
 
             </div>
 
@@ -61,14 +57,76 @@
 
     <script>
 
-        function cancelBooking() {
+        const user = localStorage.getItem("loggedInUser");
 
-            let answer = confirm("Are you sure you want to cancel your reservation?");
+        const bookings = JSON.parse(
+            localStorage.getItem("tableBookings") || "[]"
+        );
 
-            if (answer) {
+        const details = document.getElementById("reservationDetails");
+        const cancelButton = document.getElementById("cancelButton");
+        const message = document.getElementById("message");
 
-                document.getElementById("message").innerHTML =
-                    "Your reservation has been cancelled.";
+        if (!user) {
+
+            alert("Please login first.");
+
+            window.location.href = "loginregistration.html";
+
+        } else {
+
+            const userBookings = bookings.filter(
+                booking => booking.email === user
+            );
+
+            if (userBookings.length === 0) {
+
+                details.textContent = "You do not have any reservations.";
+
+                cancelButton.style.display = "none";
+
+            } else {
+
+                const booking = userBookings[userBookings.length - 1];
+
+                details.innerHTML = `
+                    <h2>Reservation Details</h2>
+                    <p><strong>Date:</strong> ${booking.date}</p>
+                    <p><strong>Time:</strong> ${booking.time}</p>
+                    <p><strong>Table:</strong> ${booking.table}</p>
+                `;
+
+                cancelButton.addEventListener("click", function() {
+
+                    const answer = confirm(
+                        "Are you sure you want to cancel your reservation?"
+                    );
+
+                    if (answer) {
+
+                        const updatedBookings = bookings.filter(
+                            item => item !== booking
+                        );
+
+                        localStorage.setItem(
+                            "tableBookings",
+                            JSON.stringify(updatedBookings)
+                        );
+
+                        localStorage.removeItem("lastBooking");
+
+                        details.innerHTML = "";
+
+                        cancelButton.style.display = "none";
+
+                        message.textContent =
+                            "Your reservation has been cancelled successfully.";
+
+                        message.className = "success";
+
+                    }
+
+                });
 
             }
 
@@ -77,4 +135,5 @@
     </script>
 
 </body>
+
 </html>
