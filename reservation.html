@@ -10,228 +10,226 @@
 
 <body>
     <div class="container">
+
         <header class="header">
             <a href="index.html">TableResevation-website</a>
+
             <nav class="nav">
                 <ul>
                     <li><a href="index.html">Frontpage</a></li>
                     <li><a href="loginregistration.html">Login & registration</a></li>
                     <li><a href="reservation.html">Reservation</a></li>
-                     <li><a href="confirmation.html">Confirmation</a></li>
+                    <li><a href="confirmation.html">Confirmation</a></li>
                     <li><a href="cancelreservation.html">Cancel Reservation</a></li>
                     <li><a href="contact.html">Contact us</a></li>
                 </ul>
             </nav>
         </header>
-        
-<main class="main">
 
-    <section class="form-card">
+        <main class="main">
 
-        <h1>Check Table Availability</h1>
+            <section class="form-card">
 
-        <p>Select your preferred date and time.</p>
+                <h1>Check Table Availability</h1>
 
-        <p id="userInfo"></p>
+                <p>Select your preferred date and time.</p>
 
-        <form id="availabilityForm">
+                <p id="userInfo"></p>
 
-            <label for="bookingDate">Select Date</label>
-            <input type="date" id="bookingDate" required>
+                <form id="availabilityForm">
 
-            <label for="bookingTime">Select Time</label>
+                    <label for="bookingDate">Select Date</label>
+                    <input type="date" id="bookingDate" required>
 
-            <select id="bookingTime" required>
-                <option value="">Choose a time</option>
-                <option value="17:00">17:00</option>
-                <option value="18:00">18:00</option>
-                <option value="19:00">19:00</option>
-                <option value="20:00">20:00</option>
-                <option value="21:00">21:00</option>
-            </select>
+                    <label for="bookingTime">Select Time</label>
 
-            <button type="submit">Check Availability</button>
+                    <select id="bookingTime" required>
+                        <option value="">Choose a time</option>
+                        <option value="17:00">17:00</option>
+                        <option value="18:00">18:00</option>
+                        <option value="19:00">19:00</option>
+                        <option value="20:00">20:00</option>
+                        <option value="21:00">21:00</option>
+                    </select>
 
-        </form>
+                    <button type="submit">Check Availability</button>
 
-        <div id="availabilityResults" aria-live="polite"></div>
+                </form>
 
-        <div id="confirmation" aria-live="polite"></div>
+                <div id="availabilityResults" aria-live="polite"></div>
 
-    </section>
+            </section>
 
-</main>
+        </main>
 
-<script>
+        <script>
 
-    const user = localStorage.getItem("loggedInUser");
+            const user = localStorage.getItem("loggedInUser");
 
-    if (!user) {
-        alert("Please login before booking a table.");
-        window.location.href = "loginregistration.html";
-    } else {
+            if (!user) {
+                alert("Please login before booking a table.");
+                window.location.href = "loginregistration.html";
+            } else {
 
-        document.getElementById("userInfo").textContent =
-            "Logged in as: " + user;
+                document.getElementById("userInfo").textContent =
+                    "Logged in as: " + user;
 
-    }
-
-    const dateInput = document.getElementById("bookingDate");
-
-    const today = new Date();
-
-    const localToday = [
-        today.getFullYear(),
-        String(today.getMonth() + 1).padStart(2, "0"),
-        String(today.getDate()).padStart(2, "0")
-    ].join("-");
-
-    dateInput.min = localToday;
-
-    const tables = ["Table 1", "Table 2", "Table 3", "Table 4"];
-
-    function getBookings() {
-        return JSON.parse(
-            localStorage.getItem("tableBookings") || "[]"
-        );
-    }
-
-    document.getElementById("availabilityForm")
-        .addEventListener("submit", function(event) {
-
-            event.preventDefault();
-
-            const date = dateInput.value;
-
-            const time =
-                document.getElementById("bookingTime").value;
-
-            if (date < localToday) {
-                alert("Please select today or a future date.");
-                return;
             }
 
-            const bookings = getBookings();
+            const dateInput = document.getElementById("bookingDate");
 
-            const bookedTables = bookings
-                .filter(b => b.date === date && b.time === time)
-                .map(b => b.table);
+            const today = new Date();
 
-            const availableTables = tables.filter(
-                table => !bookedTables.includes(table)
-            );
+            const localToday = [
+                today.getFullYear(),
+                String(today.getMonth() + 1).padStart(2, "0"),
+                String(today.getDate()).padStart(2, "0")
+            ].join("-");
 
-            const results =
-                document.getElementById("availabilityResults");
+            dateInput.min = localToday;
 
-            document.getElementById("confirmation").textContent = "";
+            const tables = ["Table 1", "Table 2", "Table 3", "Table 4"];
 
-            if (availableTables.length === 0) {
-
-                results.textContent =
-                    "Sorry! No tables are available for this time.";
-
-                results.className = "error";
-
-                return;
+            function getBookings() {
+                return JSON.parse(
+                    localStorage.getItem("tableBookings") || "[]"
+                );
             }
 
-            results.innerHTML = `
-                <h2>Available Tables</h2>
-                <p>Date: ${date} | Time: ${time}</p>
-                <div id="tableOptions"></div>
-            `;
+            document.getElementById("availabilityForm")
+                .addEventListener("submit", function(event) {
 
-            const options =
-                document.getElementById("tableOptions");
+                    event.preventDefault();
 
-            availableTables.forEach(table => {
+                    const date = dateInput.value;
 
-                const card = document.createElement("div");
+                    const time =
+                        document.getElementById("bookingTime").value;
 
-                card.className = "table-option";
+                    if (date < localToday) {
+                        alert("Please select today or a future date.");
+                        return;
+                    }
 
-                const label = document.createElement("label");
+                    const bookings = getBookings();
 
-                const radio = document.createElement("input");
+                    const bookedTables = bookings
+                        .filter(b => b.date === date && b.time === time)
+                        .map(b => b.table);
 
-                radio.type = "radio";
-                radio.name = "selectedTable";
-                radio.value = table;
+                    const availableTables = tables.filter(
+                        table => !bookedTables.includes(table)
+                    );
 
-                label.append(
-                    radio,
-                    document.createTextNode(" " + table)
-                );
+                    const results =
+                        document.getElementById("availabilityResults");
 
-                card.appendChild(label);
+                    if (availableTables.length === 0) {
 
-                options.appendChild(card);
+                        results.textContent =
+                            "Sorry! No tables are available for this time.";
 
-            });
+                        results.className = "error";
 
-            const bookButton = document.createElement("button");
+                        return;
+                    }
 
-            bookButton.textContent = "Confirm Booking";
+                    results.innerHTML = `
+                        <h2>Available Tables</h2>
+                        <p>Date: ${date} | Time: ${time}</p>
+                        <div id="tableOptions"></div>
+                    `;
 
-            bookButton.type = "button";
+                    const options =
+                        document.getElementById("tableOptions");
 
-            bookButton.addEventListener("click", function() {
+                    availableTables.forEach(table => {
 
-                const selected = document.querySelector(
-                    'input[name="selectedTable"]:checked'
-                );
+                        const card = document.createElement("div");
 
-                if (!selected) {
-                    alert("Please select a table.");
-                    return;
-                }
+                        card.className = "table-option";
 
-                const latestBookings = getBookings();
+                        const label = document.createElement("label");
 
-                const alreadyBooked = latestBookings.some(b =>
-                    b.date === date &&
-                    b.time === time &&
-                    b.table === selected.value
-                );
+                        const radio = document.createElement("input");
 
-                if (alreadyBooked) {
-                    alert("This table is no longer available.");
-                    return;
-                }
+                        radio.type = "radio";
+                        radio.name = "selectedTable";
+                        radio.value = table;
 
-                const booking = {
-                    email: user,
-                    date: date,
-                    time: time,
-                    table: selected.value
-                };
+                        label.append(
+                            radio,
+                            document.createTextNode(" " + table)
+                        );
 
-                latestBookings.push(booking);
+                        card.appendChild(label);
 
-                localStorage.setItem(
-                    "tableBookings",
-                    JSON.stringify(latestBookings)
-                );
+                        options.appendChild(card);
 
-                document.getElementById("confirmation").textContent =
-                    "Booking confirmed! " +
-                    booking.table + " on " +
-                    date + " at " + time + ".";
+                    });
 
-                results.innerHTML = "";
+                    const bookButton = document.createElement("button");
 
-            });
+                    bookButton.textContent = "Confirm Booking";
 
-            options.appendChild(bookButton);
+                    bookButton.type = "button";
 
-        });
+                    bookButton.addEventListener("click", function() {
 
-</script>
+                        const selected = document.querySelector(
+                            'input[name="selectedTable"]:checked'
+                        );
+
+                        if (!selected) {
+                            alert("Please select a table.");
+                            return;
+                        }
+
+                        const latestBookings = getBookings();
+
+                        const alreadyBooked = latestBookings.some(b =>
+                            b.date === date &&
+                            b.time === time &&
+                            b.table === selected.value
+                        );
+
+                        if (alreadyBooked) {
+                            alert("This table is no longer available.");
+                            return;
+                        }
+
+                        const booking = {
+                            email: user,
+                            date: date,
+                            time: time,
+                            table: selected.value
+                        };
+
+                        latestBookings.push(booking);
+
+                        localStorage.setItem(
+                            "tableBookings",
+                            JSON.stringify(latestBookings)
+                        );
+
+                        localStorage.setItem(
+                            "lastBooking",
+                            JSON.stringify(booking)
+                        );
+
+                        window.location.href = "confirmation.html";
+
+                    });
+
+                    options.appendChild(bookButton);
+
+                });
+
+        </script>
 
         <footer class="footer">
-
         </footer>
+
     </div>
 
 </body>
