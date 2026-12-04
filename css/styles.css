@@ -296,3 +296,45 @@ Login and Reservation Page Styling
         padding: 20px;
     }
 }
+/* Restaurant Reviews Styling */
+
+.reviews-section {
+    color: #353434;
+    padding: 30px;
+    margin: 30px auto;
+    border-radius: 12px;
+    max-width: 1000px;
+    width: 90%;
+}
+
+.reviews-section h2 {
+    color: #536b45;
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.reviews-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.reviews-card {
+    background-color: white;
+    color: #353434;
+    padding: 20px;
+    border-radius: 10px;
+    width: 280px;
+    border: 1px solid #d5dfcc;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+.reviews-card h3 {
+    font-size: 18px;
+}
+.reviews-card p {
+    margin-bottom: 10px;
+}
