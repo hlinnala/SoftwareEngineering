@@ -371,3 +371,87 @@ aside {
 .reviews-card p {
     margin-bottom: 10px;
 }
+
+/*Contact page form*/
+
+form {
+    background-color: rgb(229, 235, 222);
+    padding: 22px;
+    border: 1px solid rgb(3, 75, 53);
+    border-radius: 6px;
+}
+
+fieldset {
+    border: none;
+    padding: 16px;
+}
+
+input,
+textarea,
+select {
+    padding: 6px 6px;
+    border: 1px solid rgb(3, 75, 33);
+    border-radius: 3px;
+    font-size: 15px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.field {
+    margin-bottom: 12px;
+}
+
+.field:last-child {
+    margin-bottom: 0;
+}
+
+.field label {
+    display: block;
+}
+
+input:not([type="checkbox"]),
+select,
+textarea {
+    display: block;
+    width: 100%;
+}
+
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+    border: 2px solid red
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+    margin-top: 5px;
+}
+
+button {
+    padding: 10px 14px;
+    background-color: rgb(161, 190, 177);
+    color: whitesmoke;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: rgb(43, 226, 104);
+}
+
+.clear {
+    background-color: whitesmoke;
+    color: #353434;
+    border: 1px solid rgb(3, 75, 35);
+}
+
+.clear:hover {
+    background-color: rgb(66, 107, 90);
+    color: white;
+}

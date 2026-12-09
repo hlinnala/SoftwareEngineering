@@ -43,6 +43,53 @@
                 <br>
                 <p>We will answering to calls, emails during our business hours.</p>
             </section>
+                       <section>
+                <h2>Contact form</h2>
+                <p>With this form, you can get in touch with us. <br>
+                    Required fields are marked with * symbol</p>
+                <form action="#" method="post">
+                    <fieldset>
+                        <legend></legend>
+                        <div class="field">
+                            <label for="name" id="name">Name<span class="required">*</span></label>
+                            <input type="text" id="name" name="name" placeholder="Firstname" autocomplete="name"
+                                maxlength="100" required>
+                        </div>
+                        <div class="field">
+                            <label for="email" id="email">Email<span class="required">*</span></label>
+                            <input type="email" id="email" name="email" placeholder="firstname.lastname@domain.com"
+                                autocomplete="email" maxlength="100" required>
+                        </div>
+                        <div class="field">
+                            <label for="puh" id="puh">Phonenumber</label>
+                            <input type="tel" id="puh" name="puh" placeholder="+35840123456" autocomplete="puh">
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend></legend>
+                        <div class="field">
+                            <label for="topic">Topic</label>
+                            <select name="topic" id="topic">
+                                <option value="#">Choose your topic</option>
+                                <option value="inquiriest">Table inquiries</option>
+                                <option value="inquiriesp">Party inquiries</option>
+                                <option value="question">Question</option>
+                                <option value="else">Something else</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="message">Here you can fill out your inquiries, questions and other
+                                messages</label>
+                            <textarea name="message" id="message" rows="4"
+                                placeholder="Write your message here"></textarea>
+                        </div>
+                    </fieldset>
+                    <div class="buttons">
+                        <button type="submit">Submit</button>
+                        <button type="reset" class="clear">Clear</button>
+                    </div>
+                </form>
+            </section>
         </main>
         <footer class="footer">
             <p>&copy; Restaurant's name 2026
