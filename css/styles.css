@@ -330,11 +330,163 @@ aside {
         padding: 20px;
     }
 }
-/* Restaurant Reviews Styling */
+/****************************
+Frontpage Elements Styling
+****************************/
 
+/* Reservation Button */
+
+.reservation {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.reservation h1 {
+    margin-bottom: 10px;
+}
+
+.reservation p {
+    margin-bottom: 20px;
+}
+
+.reservation-button {
+    display: inline-block;
+    padding: 16px 36px;
+    background-color: #526B45;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.reservation-button:hover {
+    background-color: #405638;
+}
+
+
+/* Menu styling */
+.menu {
+    width: 85%;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: rgb(229, 235, 222);
+    border-radius: 12px;
+}
+
+.menu h2 {
+    padding-top: 25px;
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.menu-sections {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+.menu-category {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.menu-container {
+    display: flex;
+    justify-content: center;
+    padding: 0 10px;
+    gap: 15px;
+}
+
+.menu-item {
+    background-color: white;
+    padding: 15px;
+    border-radius: 10px;
+    min-height: 260px;
+    border: 1px solid #d5dfcc;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.food-section .menu-item {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.drinks-section .menu-item {
+    flex: 0 0 190px;
+}
+
+.menu-item img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.menu-item h3 {
+    margin: 10px 0;
+}
+
+.menu-item span {
+    display: block;
+    font-weight: bold;
+    color: #526B45;
+    margin-top: 10px;
+}
+
+/* Menu responsiveness */
+/* Tablet */
+@media (max-width: 1150px) {
+    .menu-sections {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .food-section,
+    .drinks-section {
+        width: 100%;
+    }
+
+    .menu-container {
+        flex-wrap: wrap;
+    }
+
+    .menu-item {
+        flex: 1 1 200px;
+        max-width: 250px;
+    }
+}
+
+/* Mobile images */
+@media (max-width: 700px) {
+    .food-section .menu-item img {
+        height: 150px;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 500px) {
+    .menu {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .menu-item {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+}
+
+/* Restaurant Reviews Styling */
 .reviews-section {
     color: #353434;
     padding: 30px;
+    padding-top: 0px;
     margin: 30px auto;
     border-radius: 12px;
     max-width: 1000px;
